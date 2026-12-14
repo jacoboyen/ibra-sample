@@ -9,20 +9,28 @@
     {
       "name": "Jason Simpson",
       "role": "Treasurer",
-      "affiliation": "Sakari Sushi Lounge Race Team "
+      "affiliation": "Sakari Sushi Lounge Race Team ",
+      "term_start": "2026",
+      "term_end": "2028"
     },
     {
       "name": "Boyd Burnham",
-      "role": "Secretary / Race calendar"
+      "role": "Secretary / Race calendar",
+      "term_start": "2026",
+      "term_end": "2028"
     },
     {
       "name": "Wayne Fett",
-      "role": "Director"
+      "role": "Director",
+      "term_start": "2026",
+      "term_end": "2028"
     },
     {
       "name": "Noah Marcus",
       "role": "Director",
-      "affiliation": "Zealous Racing"
+      "affiliation": "Zealous Racing",
+      "term_start": "2026",
+      "term_end": "2028"
     },
     {
       "name": "Larry Howe",
