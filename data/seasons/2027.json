@@ -69,7 +69,7 @@
   },
   {
     "uid": "0pmk7muo65ka2kvhr325heepns@google.com",
-    "title": "Swanson Shootout (Nebraska Offroad Series)",
+    "title": "Swanson Shootout (Nebraska Offroad Series #1)",
     "kind": "Other",
     "start": "2027-04-10",
     "end": "2027-04-10",
@@ -82,7 +82,7 @@
     "registration": "",
     "cancelled": false,
     "year": 2027,
-    "path": "/races/2027/swanson-shootout-nebraska-offroad-series/"
+    "path": "/races/2027/swanson-shootout-nebraska-offroad-series-1/"
   },
   {
     "uid": "72ai3jtioegvrufb6nrq31otad@google.com",
@@ -277,7 +277,7 @@
   },
   {
     "uid": "415nn3knli8qbrqknqsnqguhp0@google.com",
-    "title": "Aksarben Tirc",
+    "title": "Aksarben Tirc (Omaha)",
     "kind": "Other",
     "start": "2027-08-07",
     "end": "2027-08-07",
@@ -290,7 +290,7 @@
     "registration": "",
     "cancelled": false,
     "year": 2027,
-    "path": "/races/2027/aksarben-tirc/"
+    "path": "/races/2027/aksarben-tirc-omaha/"
   },
   {
     "uid": "1p2he5nf2q7ig36cdudgg75pea@google.com",
@@ -311,7 +311,7 @@
   },
   {
     "uid": "0ecb6o6fojpm8jq98afri8q0ef@google.com",
-    "title": "Papillion Twilight Criterium",
+    "title": "Papillion Twilight Criterium (Omaha)",
     "kind": "Other",
     "start": "2027-08-08",
     "end": "2027-08-08",
@@ -324,7 +324,7 @@
     "registration": "",
     "cancelled": false,
     "year": 2027,
-    "path": "/races/2027/papillion-twilight-criterium/"
+    "path": "/races/2027/papillion-twilight-criterium-omaha/"
   },
   {
     "uid": "1b0n0nikh4eegneq4uhuf6keu2@google.com",
@@ -553,7 +553,7 @@
   },
   {
     "uid": "50tgafjkpn3gn16ep6vnqm278k@google.com",
-    "title": "Mark Savery Grand Prix",
+    "title": "Mark Savery Grand Prix (Omaha)",
     "kind": "Other",
     "start": "2027-11-06",
     "end": "2027-11-07",
@@ -566,7 +566,7 @@
     "registration": "",
     "cancelled": false,
     "year": 2027,
-    "path": "/races/2027/mark-savery-grand-prix/"
+    "path": "/races/2027/mark-savery-grand-prix-omaha/"
   },
   {
     "uid": "7oms15gvet3lhbmt15g8g9uu0o@google.com",
