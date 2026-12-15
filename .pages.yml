@@ -151,6 +151,9 @@ content:
       - name: facebook
         label: Facebook page address
         type: string
+      - name: whatsapp
+        label: WhatsApp group invite link (leave empty to hide the icon)
+        type: string
       - name: start_racing_url
         label: '"Start racing" button link'
         type: string
