@@ -106,6 +106,23 @@
     "matchedBy": "name"
   },
   {
+    "uid": "22gu6pp2sotefuhme7c8gk6ujk@google.com",
+    "title": "CRANDIC TT",
+    "kind": "Other",
+    "start": "2027-05-04",
+    "end": "2027-05-04",
+    "days": 1,
+    "location": "",
+    "city": "",
+    "description": "",
+    "permit": "",
+    "website": "",
+    "registration": "",
+    "cancelled": false,
+    "year": 2027,
+    "path": "/races/2027/crandic-tt/"
+  },
+  {
     "uid": "2pmt9nl5bvcum94gboraoj5ino@google.com",
     "title": "Loess Hills Enduro",
     "kind": "Other",
@@ -225,6 +242,23 @@
     "path": "/races/2027/quad-cities-criterium/"
   },
   {
+    "uid": "6415tq1avvc9mpvu204gk9pjqo@google.com",
+    "title": "CRANDIC TT",
+    "kind": "Other",
+    "start": "2027-06-01",
+    "end": "2027-06-01",
+    "days": 1,
+    "location": "",
+    "city": "",
+    "description": "",
+    "permit": "",
+    "website": "",
+    "registration": "",
+    "cancelled": false,
+    "year": 2027,
+    "path": "/races/2027/crandic-tt-2/"
+  },
+  {
     "uid": "670n17n4rgenm6799g7853npcq@google.com",
     "title": "Elkhart TT",
     "kind": "Other",
@@ -240,6 +274,23 @@
     "cancelled": false,
     "year": 2027,
     "path": "/races/2027/elkhart-tt-3/"
+  },
+  {
+    "uid": "1uk639epfjpinle0250unqbqid@google.com",
+    "title": "CRANDIC TT",
+    "kind": "Other",
+    "start": "2027-07-06",
+    "end": "2027-07-06",
+    "days": 1,
+    "location": "",
+    "city": "",
+    "description": "",
+    "permit": "",
+    "website": "",
+    "registration": "",
+    "cancelled": false,
+    "year": 2027,
+    "path": "/races/2027/crandic-tt-3/"
   },
   {
     "uid": "7i35ohefvjf9r9pgd5pkbl1ges@google.com",
@@ -274,6 +325,23 @@
     "cancelled": false,
     "year": 2027,
     "path": "/races/2027/iowa-state-road-race-sakari-road-race/"
+  },
+  {
+    "uid": "6t5hlpc06hs8to1vgibjv83eeg@google.com",
+    "title": "CRANDIC TT",
+    "kind": "Other",
+    "start": "2027-08-03",
+    "end": "2027-08-03",
+    "days": 1,
+    "location": "",
+    "city": "",
+    "description": "",
+    "permit": "",
+    "website": "",
+    "registration": "",
+    "cancelled": false,
+    "year": 2027,
+    "path": "/races/2027/crandic-tt-4/"
   },
   {
     "uid": "415nn3knli8qbrqknqsnqguhp0@google.com",
