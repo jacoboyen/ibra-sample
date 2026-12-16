@@ -125,6 +125,31 @@ if (live) {
 // workflow always has a commit to make (GitHub pauses schedules after 60 quiet days).
 if (!process.env.DATA_DIR) await writeFile(join(root, 'data/heartbeat.txt'), `Last monthly check: ${today.slice(0, 7)}\n`);
 
+// ---------- Programs (content/programs/*.json, edited in Pages CMS) ----------
+// A bad or incomplete file is skipped with a warning rather than stopping the build.
+const programs = [];
+const programDir = join(root, 'content/programs');
+for (const f of existsSync(programDir) ? (await readdir(programDir)).filter((x) => x.endsWith('.json')).sort() : []) {
+  try {
+    const p = JSON.parse(await readFile(join(programDir, f), 'utf8'));
+    if (!p.title) throw new Error('it has no program name');
+    const slug = f.replace(/\.json$/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    const history = (Array.isArray(p.history) ? p.history : [])
+      .filter((h) => h && /^\d{4}-\d{2}-\d{2}/.test(String(h.date)) && String(h.change || '').trim())
+      .map((h) => ({ date: String(h.date).slice(0, 10), change: String(h.change).trim() }))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    programs.push({
+      slug, title: String(p.title), summary: String(p.summary || ''), body: String(p.body || ''),
+      audience: Array.isArray(p.audience) ? p.audience : p.audience ? [p.audience] : [],
+      order: Number.isFinite(Number(p.order)) && p.order !== '' && p.order != null ? Number(p.order) : 999,
+      history, path: `/programs/${slug}/`,
+    });
+  } catch (err) {
+    warn(`Program file content/programs/${f} was skipped (${err.message}).`);
+  }
+}
+programs.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
 // ---------- 4. Render ----------
 const all = [...seasons.values()].flat().sort((a, b) => a.start.localeCompare(b.start));
 const upcoming = all.filter((r) => r.end >= today);
@@ -150,7 +175,9 @@ await page('/calendar/', R.calendar({ upcoming, seasons: seasonYears }));
 for (const y of seasonYears) if (y < thisYear) await page(`/calendar/${y}/`, R.season({ year: y, races: seasons.get(y), seasons: seasonYears }));
 for (const r of all) await page(r.path, R.race(r));
 await page('/about/', R.about({ about, board, documents }));
-await page('/promoters/', R.promoters({ p: promoters }));
+await page('/promoters/', R.promoters({ p: promoters, programs }));
+await page('/programs/', R.programsIndex({ programs }));
+for (const p of programs) await page(p.path, R.program(p));
 await page('/404.html', R.notFound(), { sitemap: false });
 for (const [from, to] of Object.entries(redirects)) await page(from, R.redirect(to), { sitemap: false });
 
@@ -193,9 +220,10 @@ IBRA is the USA Cycling Local Association for Iowa. Most races have dates but no
 
 ## Key pages
 - [Race calendar](${abs('/calendar/')}): upcoming sanctioned races in Iowa
-- [Races as JSON](${abs('/races.json')}): machine-readable list of upcoming races, updated several times a day
+- [Races as JSON](${abs('/races.json')}): machine-readable list of upcoming races, updated daily
 - [Results](${site.results_url}): official Iowa results on USA Cycling
 - [For promoters](${abs('/promoters/')}): how to put on a race in Iowa
+- [Programs](${abs('/programs/')}): IBRA programs${programs.length ? ` (${programs.map((p) => p.title).join(', ')})` : ''}
 - [About](${abs('/about/')}): board members, terms, budget documents
 
 ## Upcoming races

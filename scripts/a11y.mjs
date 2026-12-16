@@ -4,7 +4,7 @@
 //   node scripts/a11y.mjs [site URL]     default http://localhost:8080/ (npm run serve)
 //
 // Tests one page per template (home, calendar, a past season, an upcoming and a past race,
-// about, promoters, 404) at desktop and phone widths. Writes .cache/a11y-report.md (issue
+// about, promoters, programs, a program, 404) at desktop and phone widths. Writes .cache/a11y-report.md (issue
 // body; empty when clean) and .cache/a11y-summary.md (pull request comment; always written),
 // and exits 1 if anything fails.
 //
@@ -47,6 +47,8 @@ const calendar = find(fromHome, /^\/calendar\/$/) || new URL('calendar/', base).
 const fromCalendar = await linksOn(calendar);
 const seasonPage = find(fromCalendar, /^\/calendar\/\d{4}\/$/);
 const fromSeason = seasonPage ? await linksOn(seasonPage) : [];
+const programsPage = find(fromHome, /^\/programs\/$/) || new URL('programs/', base).href;
+const fromPrograms = await linksOn(programsPage);
 
 const targets = [
   ['Home', home],
@@ -56,6 +58,8 @@ const targets = [
   ['Past race', find(fromSeason, /^\/races\/\d{4}\//)],
   ['About', find(fromHome, /^\/about\/$/) || new URL('about/', base).href],
   ['Promoters', find(fromHome, /^\/promoters\/$/) || new URL('promoters/', base).href],
+  ['Programs', programsPage],
+  ['Program', find(fromPrograms, /^\/programs\/[^/]+\/$/)],
   ['404 page', new URL('404.html', base).href],
 ].filter(([, url]) => url);
 

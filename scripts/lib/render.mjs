@@ -1,5 +1,6 @@
 // HTML templates. Plain template strings; every dynamic value goes through esc().
 import { esc, monthName, monShort, dowShort, dayNum, rangeText, dowRange, yearOf } from './util.mjs';
+import { renderMarkdown } from './markdown.mjs';
 
 export function makeRenderer({ site, base, siteUrl, today, assetVersion }) {
   const u = (p) => (/^https?:|^mailto:/.test(p) ? p : `${base}${p}`);
@@ -9,6 +10,7 @@ export function makeRenderer({ site, base, siteUrl, today, assetVersion }) {
     ['Calendar', '/calendar/'],
     ['Results', site.results_url],
     ['Promoters', '/promoters/'],
+    ['Programs', '/programs/'],
     ['About', '/about/'],
   ];
 
@@ -16,12 +18,18 @@ export function makeRenderer({ site, base, siteUrl, today, assetVersion }) {
     const links = nav
       .map(([label, href]) => `<a href="${esc(u(href))}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`)
       .join('\n');
+    // On narrow screens the menu is a popover opened by the Menu button: no JavaScript.
+    // Browsers without popover support simply show the full menu.
     return `<header class="site-header"><div class="wrap">
 <a class="logo" href="${u('/')}"><img src="${u('/images/ibra-logo.svg')}" alt="${esc(site.name)}, home" width="166" height="64"></a>
-<nav class="main-nav" aria-label="Main">
+<nav class="main-nav" id="site-menu" popover aria-label="Main">
+<div class="menu-top"><span class="menu-title">Menu</span><button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
 ${links}
-<a class="btn-gold" href="${esc(site.start_racing_url)}">Start racing</a>
 </nav>
+<div class="header-actions">
+<a class="btn-gold" href="${esc(site.start_racing_url)}">Start racing</a>
+<button type="button" class="menu-button" popovertarget="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div>
 </div></header>`;
   }
 
@@ -370,7 +378,8 @@ ${docs.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Year<
     return layout({ title: 'About IBRA: board and budget', description: `Who runs the ${site.name}: board members, terms, budgets and financial reports.`, path: '/about/', body, current: '/about/', jsonld: [orgLd] });
   }
 
-  function promoters({ p }) {
+  function promoters({ p, programs = [] }) {
+    const forPromoters = programs.filter((x) => x.audience.includes('promoters'));
     const body = `<section class="hero"><div class="wrap">
 <div class="hero-main">
 <h1 class="display">Put on a race<br>in Iowa.</h1>
@@ -398,13 +407,59 @@ ${(p.steps || []).map((s, i) => `<div class="step"><div class="n">${String(i + 1
 <p style="margin:0 0 8px;color:var(--text-2);max-width:760px">The IBRA calendar is the official list of Iowa races. Once your date is set, the board adds it. Make sure your BikeReg listing includes your USA Cycling permit number so the registration link appears here automatically.</p>
 </section>
 
-${(p.resources || []).length ? `<section class="wrap section">
+${(p.resources || []).length || forPromoters.length ? `<section class="wrap section">
 <h2 class="display" style="margin-bottom:20px">Promoter resources</h2>
 <div class="link-list" style="border-top:2px solid var(--gray)">
-${p.resources.map((r) => `<a href="${esc(u(r.url))}"><span>${esc(r.title)}</span><span>${esc(r.note || '')}</span></a>`).join('\n')}
+${forPromoters.map((x) => `<a href="${u(x.path)}"><span>${esc(x.title)}</span><span>IBRA program</span></a>`).join('\n')}
+${(p.resources || []).map((r) => `<a href="${esc(u(r.url))}"><span>${esc(r.title)}</span><span>${esc(r.note || '')}</span></a>`).join('\n')}
 </div>
+${programs.length ? `<p class="small" style="margin-top:16px"><a href="${u('/programs/')}">All IBRA programs →</a></p>` : ''}
 </section>` : ''}`;
     return layout({ title: 'Put on a bike race in Iowa', description: `How to promote a USA Cycling sanctioned bike race in Iowa: date requests, permits, officials and registration.`, path: '/promoters/', body, current: '/promoters/' });
+  }
+
+  // ---------- programs ----------
+  const AUDIENCE = { promoters: 'Promoters', riders: 'Riders', juniors: 'Juniors and parents', clubs: 'Clubs and teams' };
+  const audienceTags = (p) => p.audience.filter((a) => AUDIENCE[a]).map((a) => `<span class="pill">For ${esc(AUDIENCE[a].toLowerCase())}</span>`).join('');
+  const updated = (p) => (p.history[0] ? `Updated ${esc(rangeText(p.history[0].date, p.history[0].date))}` : '');
+
+  function programsIndex({ programs }) {
+    const body = `<section class="band"><div class="wrap">
+<h1 class="display">Programs</h1>
+<p class="lede">What IBRA offers race promoters, riders and juniors in Iowa.</p>
+</div></section>
+<div class="wrap section" style="padding-top:48px">
+${programs.length ? `<div class="cards">
+${programs.map((p) => `<a class="card program-card" href="${u(p.path)}">
+${audienceTags(p) ? `<div class="tags">${audienceTags(p)}</div>` : ''}
+<h2>${esc(p.title)}</h2>
+<p>${esc(p.summary)}</p>
+${updated(p) ? `<p class="updated">${updated(p)}</p>` : ''}
+</a>`).join('\n')}
+</div>` : '<p class="empty">No programs are listed yet.</p>'}
+</div>`;
+    return layout({ title: 'IBRA programs', description: `IBRA programs for bike racing in Iowa${programs.length ? ': ' + programs.map((p) => p.title).join(', ') : ''}.`, path: '/programs/', body, current: '/programs/' });
+  }
+
+  function program(p) {
+    const body = `<section class="band"><div class="wrap">
+<p class="breadcrumb"><a href="${u('/programs/')}">Programs</a> / ${esc(p.title)}</p>
+<h1 class="display">${esc(p.title)}</h1>
+${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ''}
+${audienceTags(p) ? `<div class="tags" style="margin-top:20px">${audienceTags(p)}</div>` : ''}
+</div></section>
+<div class="wrap section" style="padding-top:48px">
+<div class="doc">
+${renderMarkdown(p.body, { link: u })}
+</div>
+${p.history.length ? `<section class="history" aria-labelledby="history-h">
+<h2 id="history-h">Version history</h2>
+<ol>
+${p.history.map((h) => `<li><time datetime="${esc(h.date)}">${esc(rangeText(h.date, h.date))}</time><span>${esc(h.change)}</span></li>`).join('\n')}
+</ol>
+</section>` : ''}
+</div>`;
+    return layout({ title: p.title, description: p.summary || `${p.title}: an IBRA program.`, path: p.path, body, current: '/programs/' });
   }
 
   function notFound() {
@@ -417,5 +472,5 @@ ${p.resources.map((r) => `<a href="${esc(u(r.url))}"><span>${esc(r.title)}</span
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${esc(target)}"><link rel="canonical" href="${esc(abs(to))}"><meta name="robots" content="noindex"></head><body><p>This page has moved to <a href="${esc(target)}">${esc(target)}</a>.</p></body></html>`;
   }
 
-  return { home, calendar, season, race, about, promoters, notFound, redirect, eventLd };
+  return { home, calendar, season, race, about, promoters, programsIndex, program, notFound, redirect, eventLd };
 }

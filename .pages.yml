@@ -125,6 +125,67 @@ content:
             label: Note (e.g. PDF, External)
             type: string
 
+  # Programs: one JSON file per program in content/programs. The file name (from the title
+  # when created) is the page address, e.g. content/programs/state-championships.json ->
+  # /programs/state-championships/. Renaming the title later doesn't change the address.
+  - name: programs
+    label: Programs
+    type: collection
+    path: content/programs
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a program
+    view:
+      primary: title
+      fields: [title, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Program name
+        type: string
+        required: true
+      - name: summary
+        label: Short summary (1–2 sentences, shown in the programs list)
+        type: text
+        required: true
+      - name: audience
+        label: Who it's for (programs for promoters are also listed on the Promoters page)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: promoters, label: Promoters }
+            - { value: riders, label: Riders }
+            - { value: juniors, label: Juniors and parents }
+            - { value: clubs, label: Clubs and teams }
+      - name: order
+        label: Position in the list (1 = first)
+        type: number
+      - name: body
+        label: Program details
+        type: rich-text
+        options:
+          media: false
+      - name: history
+        label: Version history (add a line whenever you change this program)
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: change
+            label: What changed (one sentence, e.g. "Approved by the IBRA board.")
+            type: string
+            required: true
+
   - name: site
     label: Site settings
     type: file

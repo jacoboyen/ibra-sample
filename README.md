@@ -11,6 +11,7 @@ Static site for IBRA, the USA Cycling Local Association for Iowa. It's hosted on
 | Races | IBRA Google Calendar (public iCal feed) | Google Calendar |
 | Registration links | BikeReg event search, matched by USAC permit number | BikeReg (by promoters) |
 | Board, documents, page text | `content/*.json` | Pages CMS |
+| Programs (state championships, subsidies, juniors) | `content/programs/*.json` (Markdown body plus version history) | Pages CMS |
 | Results | USA Cycling (linked, not copied) | n/a |
 
 `scripts/build.mjs` reads all of it and writes plain HTML to `dist/`. It has **no npm dependencies**: Node 20+ is the only requirement.
