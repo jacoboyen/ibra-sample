@@ -33,10 +33,20 @@ A title with no prefix still shows up, labeled "Other". The prefix list can be c
 
 1. Go to **https://app.pagescms.org** and sign in with your GitHub account (ask the webmaster to add you to the repository first).
 2. Open the **ibra-sample** project.
-3. Pick what to edit from the left menu: **Board members**, **Budget & documents**, **About page text**, **Promoters page** or **Site settings**.
+3. Pick what to edit from the left menu: **Board members**, **Budget & documents**, **About page text**, **Promoters page**, **Programs** or **Site settings**.
 4. Make your change and click **Save**. The site updates in a few minutes.
 
 To post a budget: **Budget & documents** → **Add an entry** → fill in the title, type and year → upload the PDF → **Save**.
+
+### Programs
+
+Programs (state championships, finish camera subsidy, junior development) are IBRA's official documents. The website is the current version.
+
+- **Edit a program:** **Programs** → pick it → change the text → **Save**.
+- **Every change that matters gets a version-history line.** In **Version history**, click **Add an entry**, pick today's date, and describe the change in one sentence (for example "Approved by the IBRA board." or "Changed the bid deadline to Nov. 1."). Newest entries show first. Fixing a typo doesn't need one.
+- **Who it's for** decides where it appears: programs marked *Promoters* are also listed on the Promoters page.
+- **Order** sets the position on the Programs page (1 is first).
+- **Add a program:** **Programs** → **Add a program**.
 
 ## 3. Results → USA Cycling
 
